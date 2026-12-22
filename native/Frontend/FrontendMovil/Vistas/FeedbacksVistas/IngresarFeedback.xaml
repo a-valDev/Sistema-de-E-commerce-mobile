@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ============================================================ -->
+<!--                    FeedbackPage.xaml                         -->
+<!-- Página para enviar feedback del usuario                      -->
+<!-- ============================================================ -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FrontendMovil.Vistas.Feedbacks.IngresarFeedback"
+             Title="Agregar Comentario"
+             BackgroundColor="#F8F6F0">
+    <Grid RowDefinitions="*, Auto">
+        <ScrollView>
+            <StackLayout Margin="20" Spacing="15">
+
+                <StackLayout.Resources>
+                    <!-- Paleta Neutra con vida -->
+
+                    <Color x:Key="ButtonColor">#A74330</Color>
+                    <!-- Botones y destacados -->
+                    <Color x:Key="EntryColor">#EEECE5</Color>
+                    <!-- Botones y destacados -->
+                    <Color x:Key="TextColor">#253029</Color>
+                    <!-- Texto principal -->
+                    <Color x:Key="ButtonTextColor">#FFFFFF</Color>
+                    <!-- Texto sobre botones -->
+                    <Color x:Key="PlaceholderColor">#253029</Color>
+                    <!-- Placeholder (puede ajustarse) -->
+
+                    <!-- BTN -->
+                    <Style TargetType="Button">
+                        <Setter Property="FontSize" Value="14" />
+                        <Setter Property="BackgroundColor" Value="{StaticResource ButtonColor}" />
+                        <Setter Property="TextColor" Value="{StaticResource ButtonTextColor}" />
+                        <Setter Property="CornerRadius" Value="8" />
+                    </Style>
+
+                    <!-- TXT -->
+                    <Style TargetType="Entry">
+                        <Setter Property="PlaceholderColor" Value="{StaticResource PlaceholderColor}" />
+                        <Setter Property="TextColor" Value="{StaticResource TextColor}"/>
+                        <Setter Property="BackgroundColor" Value="{StaticResource EntryColor}"/>
+                    </Style>
+
+                    <!-- LBL Título 1 -->
+                    <Style x:Key="Titulo1LabelStyle" TargetType="Label">
+                        <Setter Property="FontSize" Value="24" />
+                        <Setter Property="FontAttributes" Value="Bold" />
+                        <Setter Property="TextColor" Value="{StaticResource TextColor}" />
+                    </Style>
+
+                    <!-- LBL Título 2 -->
+                    <Style x:Key="Titulo2LabelStyle" TargetType="Label">
+                        <Setter Property="FontSize" Value="18" />
+                        <Setter Property="FontAttributes" Value="Bold" />
+                        <Setter Property="TextColor" Value="{StaticResource TextColor}" />
+                    </Style>
+
+                    <!-- LBL Párrafo -->
+                    <Style x:Key="ParrafoLabelStyle" TargetType="Label">
+                        <Setter Property="FontSize" Value="14" />
+                        <Setter Property="TextColor" Value="{StaticResource TextColor}" />
+                    </Style>
+                </StackLayout.Resources>
+
+                <Label Text="Agregar Comentario" 
+                       Style="{StaticResource Titulo1LabelStyle}"
+                       HorizontalOptions="Center"/>
+                
+                <Editor x:Name="TXT_Comentario" 
+                        Placeholder="Ingrese su comentario" 
+                        HeightRequest="150"
+                        Background="#EEECE5"
+                        Keyboard="Default"/>
+
+                <Label Text="La calificacion tiene que ser menor a 9 y si es con decimales con coma" 
+                       Style="{StaticResource ParrafoLabelStyle}"
+                       HorizontalOptions="Center"/>
+
+                <Entry x:Name="TXT_Calificacion"
+                       Placeholder="Calificacion"
+                       Keyboard="Numeric"/>
+                
+                <Button x:Name="BTN_AgregarFeedback" 
+                        Text="Agregar comentario"
+                        Clicked="BTN_AgregarFeedback_Clicked"/>
+                
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Menú inferior integrado -->
+        <Grid Grid.Row="1" BackgroundColor="#FFFFFF" HeightRequest="60" Padding="10">
+            <Grid.Resources>
+                <Color x:Key="PrimaryColor">#FFFFFF</Color>
+                <Color x:Key="TextColor">#253029</Color>
+                <Style TargetType="Button">
+                    <Setter Property="FontSize" Value="14" />
+                    <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+                    <Setter Property="TextColor" Value="{StaticResource TextColor}" />
+                    <Setter Property="CornerRadius" Value="8" />
+                </Style>
+            </Grid.Resources>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackLayout Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center">
+                <Button x:Name="BTN_Main" Text="Inicio" Clicked="BTN_Main_Clicked"/>
+            </StackLayout>
+
+            <StackLayout Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center">
+                <Button x:Name="BTN_Buscar" Text="Buscar" Clicked="BTN_Buscar_Clicked"/>
+            </StackLayout>
+
+            <StackLayout Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center">
+                <Button x:Name="BTN_IngresarProducto" Text="Ingresar Producto" Clicked="BTN_IngresarProducto_Clicked"/>
+            </StackLayout>
+
+            <StackLayout Grid.Column="3" HorizontalOptions="Center" VerticalOptions="Center">
+                <Button x:Name="BTN_Chats" Text="Chats" Clicked="BTN_Chats_Clicked"/>
+            </StackLayout>
+
+            <StackLayout Grid.Column="4" HorizontalOptions="Center" VerticalOptions="Center">
+                <Button x:Name="BTN_Cuenta" Text="Cuenta" Clicked="BTN_Cuenta_Clicked"/>
+            </StackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

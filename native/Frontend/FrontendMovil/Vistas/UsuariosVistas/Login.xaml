@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ============================================================ -->
+<!--                     LoginPage.xaml                           -->
+<!-- Página para el inicio de sesión                             -->
+<!-- ============================================================ -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FrontendMovil.Login"
+             Title="Iniciar Sesión"
+             BackgroundColor="#F8F6F0">
+    <ScrollView>
+        <StackLayout Margin="20" Spacing="15">
+
+            <StackLayout.Resources>
+                <!-- Paleta Neutra con vida -->
+
+                <Color x:Key="ButtonColor">#A74330</Color>
+                <!-- Botones y destacados -->
+                <Color x:Key="EntryColor">#EEECE5</Color>
+                <!-- Botones y destacados -->
+                <Color x:Key="TextColor">#253029</Color>
+                <!-- Texto principal -->
+                <Color x:Key="ButtonTextColor">#FFFFFF</Color>
+                <!-- Texto sobre botones -->
+                <Color x:Key="PlaceholderColor">#253029</Color>
+                <!-- Placeholder (puede ajustarse) -->
+
+                <!-- BTN -->
+                <Style TargetType="Button">
+                    <Setter Property="FontSize" Value="14" />
+                    <Setter Property="BackgroundColor" Value="{StaticResource ButtonColor}" />
+                    <Setter Property="TextColor" Value="{StaticResource ButtonTextColor}" />
+                    <Setter Property="CornerRadius" Value="8" />
+                </Style>
+
+                <!-- TXT -->
+                <Style TargetType="Entry">
+                    <Setter Property="PlaceholderColor" Value="{StaticResource PlaceholderColor}" />
+                    <Setter Property="TextColor" Value="{StaticResource TextColor}"/>
+                    <Setter Property="BackgroundColor" Value="{StaticResource EntryColor}"/>
+                </Style>
+
+                <!-- LBL Título 1 -->
+                <Style x:Key="Titulo1LabelStyle" TargetType="Label">
+                    <Setter Property="FontSize" Value="24" />
+                    <Setter Property="FontAttributes" Value="Bold" />
+                    <Setter Property="TextColor" Value="{StaticResource TextColor}" />
+                </Style>
+
+                <!-- LBL Título 2 -->
+                <Style x:Key="Titulo2LabelStyle" TargetType="Label">
+                    <Setter Property="FontSize" Value="18" />
+                    <Setter Property="FontAttributes" Value="Bold" />
+                    <Setter Property="TextColor" Value="{StaticResource TextColor}" />
+                </Style>
+
+                <!-- LBL Párrafo -->
+                <Style x:Key="ParrafoLabelStyle" TargetType="Label">
+                    <Setter Property="FontSize" Value="14" />
+                    <Setter Property="TextColor" Value="{StaticResource TextColor}" />
+                </Style>
+            </StackLayout.Resources>
+
+            <Label Text="Iniciar Sesión" 
+                   Style="{StaticResource Titulo1LabelStyle}"/>
+
+            <Entry x:Name="TXT_Correo" 
+                   Placeholder="Correo"
+                   Keyboard="Email"/>
+
+            <Entry x:Name="TXT_Contrasena" 
+                   Placeholder="Contraseña" IsPassword="True"
+                   Keyboard="Default"/>
+
+            <Button x:Name="BTN_Login" 
+                    Text="Login"
+                    Clicked="BTN_Login_Clicked"/>
+
+            <Button x:Name="BTN_Registrarse" 
+                    Text="Registrarse"
+                    Clicked="BTN_Registrarse_Clicked"/>
+
+            <Label Text="Si no se acuerda de la contraseña cambie de contraseña"
+                   Style="{StaticResource ParrafoLabelStyle}"/>
+
+            <Button x:Name="BTN_ActualizarContrasena" 
+                    Text="Cambiar contrasena"
+                    Clicked="BTN_ActualizarContrasena_Clicked"/>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f0"><title>Vuelta — Marketplace</title>
+<link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+ <div class="header-inner">
+  <button class="brand" data-view="catalog" aria-label="Vuelta, inicio"><span class="brand-mark">↻</span> vuelta<span class="brand-dot">.</span></button>
+  <form id="search-form" class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="Buscar productos" placeholder="Busca algo que necesites…" maxlength="100"><button type="submit" aria-label="Buscar">→</button></form>
+  <nav class="desktop-nav" aria-label="Navegación principal">
+   <button data-view="catalog">Explorar</button><button data-view="saved">Guardados</button><button data-view="inbox">Mensajes<span class="count" data-unread hidden></span></button><button data-view="requests">Actividad<span class="count" data-pending hidden></span></button>
+  </nav>
+  <button class="button primary publish-top" data-publish>+ Publicar</button><button class="account-btn" id="account" aria-label="Mi cuenta">Mi cuenta</button>
+ </div>
+</header>
+<main class="shell">
+ <section id="catalog-view" class="view">
+  <div class="market-hero">
+   <div class="hero-copy"><p class="eyebrow">MARKETPLACE · COSTA RICA</p><h1>Dale otra vuelta<br>a lo que necesitas.</h1><p>Compra, vende y alquila artículos de segunda mano o nuevos.</p><div class="hero-actions"><button class="button light" data-operation="sale">Explorar ventas <span>↗</span></button><button class="text-link" data-operation="rent">Ver alquileres →</button></div></div>
+   <div class="hero-visual" role="img" aria-label="Tocadiscos de madera"></div>
+  </div>
+  <div class="catalog-layout">
+   <aside class="filter-panel">
+    <details id="filter-details" open><summary>Filtros <span>▾</span></summary>
+    <form id="filters">
+     <label>Categoría<select name="category"><option value="">Todas las categorías</option></select></label>
+     <fieldset><legend>Tipo de publicación</legend><label class="choice"><input type="radio" name="operation" value="" checked> Todo</label><label class="choice"><input type="radio" name="operation" value="sale"> Venta</label><label class="choice"><input type="radio" name="operation" value="rent"> Alquiler</label></fieldset>
+     <label>Estado<select name="condition"><option value="">Cualquier estado</option></select></label>
+     <label>Provincia<select name="location"><option value="">Todas las provincias</option></select></label>
+     <fieldset><legend>Precio (₡)</legend><div class="price-range"><input name="min" type="number" min="0" max="100000000" placeholder="Desde" aria-label="Precio mínimo"><input name="max" type="number" min="0" max="100000000" placeholder="Hasta" aria-label="Precio máximo"></div></fieldset>
+     <label class="choice"><input type="checkbox" name="available" value="1"> Solo disponibles</label>
+     <button class="button primary full" type="submit">Aplicar filtros</button><button class="button ghost full" type="reset">Limpiar filtros</button>
+    </form></details>
+   </aside>
+   <section class="catalog-content">
+    <div class="section-head"><div><h2>Explorar productos</h2><p id="result-count" class="muted" aria-live="polite">Cargando catálogo…</p></div><label class="sort-label">Ordenar<select id="sort"><option value="recent">Más recientes</option><option value="price">Menor precio</option><option value="price_desc">Mayor precio</option><option value="rating">Mejor valorados</option></select></label></div>
+    <div class="category-strip" id="categories" aria-label="Categorías"></div>
+    <div id="catalog-grid" class="product-grid"></div>
+    <div class="pagination" id="pagination" hidden><button id="prev" class="button outline">← Anterior</button><span id="page-label"></span><button id="next" class="button outline">Siguiente →</button></div>
+   </section>
+  </div>
+ </section>
+ <section id="saved-view" class="view" hidden><div class="page-heading"><h1>Tus guardados</h1><p>Productos que quieres tener a mano.</p></div><div id="saved-grid" class="product-grid"></div></section>
+ <section id="history-view" class="view" hidden><div class="page-heading"><h1>Vistos recientemente</h1></div><div id="history-grid" class="product-grid"></div></section>
+ <section id="my-view" class="view" hidden><div class="page-heading"><h1>Mis publicaciones</h1><p>Administra precios, inventario y disponibilidad.</p><button class="button primary" data-publish>+ Nueva publicación</button></div><div id="my-grid" class="product-grid"></div></section>
+ <section id="requests-view" class="view" hidden><div class="page-heading"><h1>Actividad</h1><p>Gestiona tus solicitudes de compra y alquiler.</p></div><div class="tabs"><button data-request-tab="out" class="selected">Mis solicitudes</button><button data-request-tab="in">Recibidas</button></div><div id="requests-list" class="requests-list"></div></section>
+ <section id="inbox-view" class="view" hidden><div class="page-heading"><h1>Mensajes</h1><p>Coordina directamente con la otra persona.</p></div><div class="inbox-layout"><aside id="conversation-list" class="conversation-list"></aside><section class="thread-panel"><div id="thread-header" class="thread-header">Selecciona una conversación</div><div id="messages" class="messages" aria-live="polite"></div><form id="message-form" class="message-form" hidden><input name="message" maxlength="500" placeholder="Escribe un mensaje…" aria-label="Mensaje" required><button class="button primary" type="submit">Enviar</button></form></section></div></section>
+</main>
+<footer><span>vuelta<span class="brand-dot">.</span></span><span>Proyecto de portafolio · Datos y transacciones simulados</span></footer>
+<nav class="bottom-nav" aria-label="Navegación móvil"><button data-view="catalog"><span>⌂</span>Explorar</button><button data-view="saved"><span>♡</span>Guardados</button><button data-publish><span class="mobile-plus">+</span>Publicar</button><button data-view="inbox"><span>✉</span>Mensajes<span class="count" data-unread hidden></span></button><button data-view="requests"><span>▤</span>Actividad<span class="count" data-pending hidden></span></button></nav>
+<dialog id="detail-dialog" class="wide-dialog"><div class="dialog-head"><span>Detalles del producto</span><button data-close aria-label="Cerrar">×</button></div><div id="detail-content"></div></dialog>
+<dialog id="auth-dialog"><div class="dialog-head"><h2 id="auth-title">Iniciar sesión</h2><button data-close aria-label="Cerrar">×</button></div><form id="auth-form" class="stack-form"><label id="auth-name-label" hidden>Nombre<input name="name" maxlength="60" autocomplete="name"></label><label>Correo de prueba<input name="email" type="email" autocomplete="username" placeholder="nombre@example.test" required></label><label>Contraseña<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="100" required></label><p class="form-error" id="auth-error" role="alert"></p><button class="button primary full" id="auth-submit" type="submit">Entrar</button></form><button class="button ghost full" id="auth-toggle">Crear cuenta de prueba</button><div class="demo-access"><p>Acceso rápido al entorno de demostración</p><div class="split"><button class="button outline" data-demo="demo@example.test">Comprador</button><button class="button outline" data-demo="tienda@example.test">Vendedor</button></div></div></dialog>
+<dialog id="account-dialog"><div class="dialog-head"><h2>Mi cuenta</h2><button data-close aria-label="Cerrar">×</button></div><div class="account-card"><div id="account-avatar" class="avatar"></div><div><strong id="account-name"></strong><p id="account-email" class="muted"></p></div></div><form id="profile-form" class="stack-form"><label>Nombre visible<input name="name" required maxlength="60" minlength="2"></label><button class="button outline full">Guardar perfil</button></form><div class="account-links"><button data-view="my">Mis publicaciones <span>→</span></button><button data-view="history">Vistos recientemente <span>→</span></button><button data-view="requests">Actividad <span>→</span></button></div><button id="logout" class="button ghost full">Cerrar sesión</button></dialog>
+<dialog id="publish-dialog"><div class="dialog-head"><h2 id="publish-title">Nueva publicación</h2><button data-close aria-label="Cerrar">×</button></div><form id="publish-form" class="stack-form"><label>Nombre del producto<input name="name" required minlength="3" maxlength="100"></label><label>Descripción<textarea name="description" rows="4" required minlength="10" maxlength="800"></textarea></label><div class="split"><label>Categoría<select name="category" required></select></label><label>Operación<select name="operation"><option value="sale">Venta</option><option value="rent">Alquiler por día</option></select></label></div><div class="split"><label>Precio en ₡<input type="number" name="price" min="1" max="100000000" required></label><label>Unidades disponibles<input type="number" name="stock" min="1" max="10000" required></label></div><div class="split"><label>Estado<select name="condition" required></select></label><label>Provincia<select name="location" required></select></label></div><label>Imagen de muestra<select name="image"><option value="">Sin foto</option></select></label><div id="publish-photo" class="photo photo-preview placeholder"></div><p class="muted small">Las imágenes son ilustrativas del catálogo de prueba.</p><p id="publish-error" class="form-error" role="alert"></p><button class="button primary full" type="submit">Guardar publicación</button></form></dialog>
+<dialog id="request-dialog"><div class="dialog-head"><h2 id="request-title">Solicitar producto</h2><button data-close aria-label="Cerrar">×</button></div><form id="request-form" class="stack-form"><p id="request-product"></p><label>Unidades<input name="quantity" type="number" min="1" max="20" value="1" required></label><label id="days-label">Días de alquiler<input name="days" type="number" min="1" max="30" value="1" required></label><div class="total-line"><span>Total estimado</span><strong id="request-total"></strong></div><p class="muted small">Es una solicitud simulada. No se realiza ningún cobro.</p><p class="form-error" id="request-error" role="alert"></p><button type="submit" class="button primary full">Enviar solicitud</button></form></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
